@@ -15,7 +15,8 @@
 FROM node:26-alpine AS ui
 WORKDIR /ui
 
-RUN corepack enable
+# Node no longer ships corepack since version 25.
+RUN npm install -g corepack && corepack enable
 
 # The whole workspace at once rather than the usual manifests-first dance. The layer cache buys
 # little here: the Pi builds this a handful of times a year, and pnpm install for two small apps is
