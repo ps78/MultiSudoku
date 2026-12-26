@@ -16,6 +16,9 @@ dotnet build MultiSudoku.sln
 dotnet test MultiSudoku.sln
 ```
 
+CI (`.github/workflows/ci.yml`) runs these, the web checks below and the image build on every pull
+request, on Linux.
+
 Baseline: build is clean (0 warnings) and **all four test projects stay green**. The counts move with
 the technique examples, since each one is re-verified as its own test case. Run a single test class
 with `dotnet test --filter FullyQualifiedName~TestStrategies`.
