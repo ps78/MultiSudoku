@@ -12,7 +12,7 @@
 # see FrontEnds.cs for the rest of the reasoning. It costs a node toolchain in the build and nothing
 # at all at runtime - what comes out is a few hundred kilobytes of static files.
 
-FROM node:24-alpine AS ui
+FROM node:26-alpine AS ui
 WORKDIR /ui
 
 RUN corepack enable
