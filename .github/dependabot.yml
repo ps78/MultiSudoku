@@ -20,3 +20,9 @@ updates:
     directory: "/deploy"
     schedule:
       interval: "weekly"
+
+  # the actions in the workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

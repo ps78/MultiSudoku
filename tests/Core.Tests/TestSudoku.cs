@@ -228,7 +228,7 @@ public class TestSudoku
                              "│ 9  1  2 │ 3  4  5 │ 6  7  8 │\r\n" +
                              "└─────────┴─────────┴─────────┘\r\n";
 
-        Assert.Equal(expectedOutput, output);
+        Assert.Equal(expectedOutput.Replace("\r\n", Environment.NewLine), output);
     }
 
     [Fact]
@@ -279,7 +279,7 @@ public class TestSudoku
             "Different cell count in parition Partition 26 Block (9 cells, 0 empty) for symbol 8\r\n" +
             "Finished Comparison >>\r\n";
 
-        Assert.Equal(expectedOutput, actualOutput);
+        Assert.Equal(expectedOutput.Replace("\r\n", Environment.NewLine), actualOutput);
     }
 
     [Fact]
