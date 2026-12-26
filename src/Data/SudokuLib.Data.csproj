@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+    <!--
+      Design carries IDesignTimeDbContextFactory, so it is referenced for compilation rather than
+      restricted to build assets. PrivateAssets keeps it from flowing to anything referencing this
+      project.
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\SudokuLib.csproj" />
+  </ItemGroup>
+
+</Project>

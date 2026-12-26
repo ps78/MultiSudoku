@@ -1,0 +1,27 @@
+{
+  "photo": "completed006.jpg",
+  "device": "Pixel 8",
+  "kind": "completed",
+  "corners": [
+    [
+      114.1,
+      161.3
+    ],
+    [
+      919.5,
+      214.7
+    ],
+    [
+      885.2,
+      1018.0
+    ],
+    [
+      44.9,
+      963.8
+    ]
+  ],
+  "clues": "...5.8....461.295..2.967.8.651...732..2...6..938...415.8.459.2..652.184....6.3...",
+  "entries": "719.4.2638...3...75.3...1.4...894...47.315.98...726...1.7...3.63...7...9294.8.571",
+  "pencilMarks": false,
+  "notes": "\"Sudoku leicht\", completed in pen; a camera frame of a page tilted and bowing. Corners found by the detector at full size and checked by eye."
+}

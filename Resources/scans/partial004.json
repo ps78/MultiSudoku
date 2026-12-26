@@ -1,0 +1,27 @@
+{
+  "photo": "partial004.jpg",
+  "device": "Pixel 8",
+  "kind": "partial",
+  "corners": [
+    [
+      317.8,
+      1185.5
+    ],
+    [
+      2412.6,
+      1137.8
+    ],
+    [
+      2441.3,
+      3333.3
+    ],
+    [
+      243.7,
+      3275.5
+    ]
+  ],
+  "clues": ".3.2.6.1.1...9...7...3.1...4.7...6.1.2.....7.5.1...8.3...1.3...2...6...4.8.9.4.6.",
+  "entries": "....7..............7......6.9.832.5.3.8.19....6...7.9.6.....7...1.7.....7.3...1..",
+  "pencilMarks": true,
+  "notes": "\"Sudoku schwer\", entries in marker over pencil marks. Four entries are wrong on the paper - r5c6 9, r6c6 7, r6c8 9 and r8c4 7, where the solution has 5, 9, 2 and 5 - each written over pencil marks that held the right digit. Corners found by the detector at 1600 px and checked by eye at full size."
+}

@@ -1,0 +1,27 @@
+{
+  "photo": "completed005.jpg",
+  "device": "Pixel 8",
+  "kind": "completed",
+  "corners": [
+    [
+      73.7,
+      180.1
+    ],
+    [
+      930.3,
+      217.7
+    ],
+    [
+      999.5,
+      1054.4
+    ],
+    [
+      49.5,
+      1062.8
+    ]
+  ],
+  "clues": "..52831....81.46..12.....4361..4..899..8.2..585..6..7159.....28..19.85....36759..",
+  "entries": "46.....9737..9..52..97568....25.73...37.1.46...43.92....64317..74..2..3628.....14",
+  "pencilMarks": false,
+  "notes": "\"Sudoku leicht\", completed in pen with many entries over correction tape; a camera frame. Corners found by the detector at full size and checked by eye."
+}

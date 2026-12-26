@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+
+  <!--
+    The engine compiled to WebAssembly, for a browser to run instead of asking the server. A thin
+    shell: Exports.cs hands src/Engine's methods to JavaScript one for one, and wwwroot holds a page
+    that benchmarks them. See README.md beside this file.
+
+    Built by the solution like everything else, but nothing deploys it yet, and the Docker image
+    publishes only the host and the CLI.
+
+    -p:RunAOTCompilation=true compiles the engine ahead of time instead of interpreting it. It needs
+    the wasm-tools workload (dotnet workload install wasm-tools, run elevated), and is what
+    scripts/wasm-bench.ps1 -Aot does.
+  -->
+  <!--
+    At least net10.0, because the runtime has to be. The engine is compiled by the SDK this
+    repository builds with, whose C# compiler implements a one-element collection expression with a
+    synthesized <>z__ReadOnlySingleElementList type; .NET 8's WebAssembly runtime (Mono) cannot load
+    it - "VTable setup of type <>z__ReadOnlySingleElementList`1 failed" - and every hint dies on it.
+    .NET 10's runtime loads it. The whole repository targets net11.0 now (Directory.Build.props), so
+    this is no longer an exception, but the reason a browser needs 10 is worth keeping.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SudokuLib.Wasm</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Platforms>AnyCPU</Platforms>
+  </PropertyGroup>
+
+  <!--
+    StrategyFactory finds the techniques by reflecting over the engine's assembly: nothing names a
+    strategy class, so a trimmed publish would quietly ship a solver with no techniques in it. The
+    whole assembly is kept, and the trimmer's warnings about that reflection are answered by doing
+    so rather than left to scroll past.
+  -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);IL2026;IL2067;IL2070</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <TrimmerRootAssembly Include="SudokuLib" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Engine\SudokuLib.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

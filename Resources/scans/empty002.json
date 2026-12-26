@@ -1,0 +1,27 @@
+{
+  "photo": "empty002.jpg",
+  "device": "Pixel 8",
+  "kind": "empty",
+  "corners": [
+    [
+      458.7,
+      1744.0
+    ],
+    [
+      2131.6,
+      1697.4
+    ],
+    [
+      2304.6,
+      3447.3
+    ],
+    [
+      437.5,
+      3583.7
+    ]
+  ],
+  "clues": "..5.4.9.....6.3...9..1.8..6.13...56.4.......2.29...18.2..9.6..7...5.4.....8.3.4..",
+  "entries": ".................................................................................",
+  "pencilMarks": false,
+  "notes": "\"Sudoku schwer\", in dim light with the page bowing; the neighbouring grid half in frame on the left and three small solution grids on the right, the second of them a 9x9 too. Corners found by the detector at 1600 px and checked by eye at full size."
+}

@@ -1,0 +1,27 @@
+{
+  "photo": "partial001.jpg",
+  "device": "Pixel 8",
+  "kind": "partial",
+  "corners": [
+    [
+      612.5,
+      1401.7
+    ],
+    [
+      2785.5,
+      1226.4
+    ],
+    [
+      2848.5,
+      3257.3
+    ],
+    [
+      845.2,
+      3470.1
+    ]
+  ],
+  "clues": "...5.4.....39.18...7..2..9.78.....16..2...4..46.....52.4..9..7...87.61.....3.5...",
+  "entries": "....................4.....................................................7......",
+  "pencilMarks": false,
+  "notes": "\"Sudoku schwer\" with two entries in pen; the neighbouring grid on the left is full of handwriting. Corners found by the detector at 1600 px and checked by eye at full size."
+}

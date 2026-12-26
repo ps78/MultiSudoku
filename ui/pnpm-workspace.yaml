@@ -1,0 +1,6 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+  # Prototypes. Type-checked and tested with everything else, but outside `pnpm build`, which
+  # builds ./apps/* only. The cube lab is built into the player instead, which imports it.
+  - 'labs/*'

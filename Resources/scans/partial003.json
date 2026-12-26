@@ -1,0 +1,27 @@
+{
+  "photo": "partial003.jpg",
+  "device": "Pixel 8",
+  "kind": "partial",
+  "corners": [
+    [
+      632.8,
+      1221.9
+    ],
+    [
+      2382.8,
+      1244.2
+    ],
+    [
+      2575.1,
+      3089.8
+    ],
+    [
+      484.7,
+      3037.6
+    ]
+  ],
+  "clues": "8..2.3..9.1.7.9.3.....5....78..4..56..16.83..36..9..48....6.....2.9.7.8.4..8.5..7",
+  "entries": "....1........8.......4.68....93.21..54..7..92..25.17...781.4.......3........2....",
+  "pencilMarks": false,
+  "notes": "\"Sudoku mittel\", entries in purple pen, the page curling at the top right; the neighbouring grids are close on both sides. Corners found by the detector at 1600 px and checked by eye at full size."
+}

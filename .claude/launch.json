@@ -1,0 +1,53 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "player",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "ui",
+        "--filter",
+        "ui-app",
+        "dev"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "player-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "ui",
+        "--filter",
+        "ui-app",
+        "preview"
+      ],
+      "port": 5175
+    },
+    {
+      "name": "cube-lab",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "ui",
+        "--filter",
+        "cube-lab",
+        "dev"
+      ],
+      "port": 5176
+    },
+    {
+      "name": "cube-lab-play",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "ui",
+        "--filter",
+        "cube-lab",
+        "play"
+      ],
+      "port": 5177
+    }
+  ]
+}

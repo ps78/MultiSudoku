@@ -1,0 +1,27 @@
+{
+  "photo": "completed004.jpg",
+  "device": "Pixel 8",
+  "kind": "completed",
+  "corners": [
+    [
+      79,
+      356
+    ],
+    [
+      778,
+      360
+    ],
+    [
+      912,
+      1000
+    ],
+    [
+      88,
+      1043
+    ]
+  ],
+  "clues": "..67.31....16.84..87.2.4.36784...251.........913...86436.1.5.48..53.76....84.93..",
+  "entries": "24..5..8953..9..27..9.1.5.....936...652841793...572.....7.2.9..49..8..1212..6..75",
+  "pencilMarks": false,
+  "notes": "\"Sudoku leicht\", completed in pen; a camera frame of a page tilted steeply away and curved, so that the rows are 20-29 px tall down one side and no single homography fits it. The detector misses it at 640 px; the corners were placed from its outline at full size and checked by eye."
+}

@@ -1,0 +1,27 @@
+{
+  "photo": "completed001.jpg",
+  "device": "Pixel 8",
+  "kind": "completed",
+  "corners": [
+    [
+      521.9,
+      1464.0
+    ],
+    [
+      2194.3,
+      1539.8
+    ],
+    [
+      2137.5,
+      3330.0
+    ],
+    [
+      326.7,
+      3171.2
+    ]
+  ],
+  "clues": "...7.8....812.479..6.3.1.8.537...928..6...1..198...634.5.149.7..196.254....8.5...",
+  "entries": "942.5.3613...6...57.5...4.2...416...42.983.57...527...2.3...8.68...7...3674.3.219",
+  "pencilMarks": false,
+  "notes": "\"Sudoku leicht\", completed in pen, several entries written over correction tape; the page bows, and the next grid is half in frame on the right. Corners found by the detector at 1600 px and checked by eye at full size."
+}

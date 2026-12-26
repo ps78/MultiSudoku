@@ -1,0 +1,1294 @@
+/* Builder styling: dense, desktop, one screen with no page scrolling. */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --surface-2: #eef2f8;
+  --control-bg: #ffffff;
+  --border: #dde1e7;
+  --text: #1a1d23;
+  --muted: #7b8290;
+  --accent: #2f6fd0;
+
+  --tone-error-bg: #ffe4e4;
+  --tone-error-fg: #8a1f1f;
+  --tone-error-border: #f3caca;
+  --tone-info-bg: #eaf1fc;
+
+  /* The "not the Pi" badge. Amber rather than red: it is a heads-up about where the answers come
+     from, not a fault. Kept in step with the player's stylesheet, the way .theme-toggle is. */
+  --host-ink: #8a5300;
+  --host-wash: #fdf0d5;
+  --host-edge: #e8c98a;
+  --tone-info-fg: #24457c;
+  --tone-info-border: #cfe0f7;
+  --tone-good-bg: #dcf5e3;
+  --tone-good-fg: #1e7a3c;
+  --tone-warn-fg: #a8620e;
+
+  --cell-bg: #ffffff;
+  --cell-overlap: #f3f0e8;
+  --cell-selected: #cfe3ff;
+  --cell-selected-ring: #2f6fd0;
+  --cell-peer: #eef4fd;
+  --cell-highlight: #fff2b8;
+  --cell-changed: #d5f5dd;
+  --cell-marked: #f0d9ff;
+  --cell-error: #ffd3d3;
+  /* The cells of a board shared with a friend that only the friend may write in: set back from the
+     rest, but not so far that what is written in them stops being read. */
+  --cell-foreign: #e6e9ee;
+  --line-thin: #c8ccd4;
+  --line-thick: #1a1d23;
+  /* The outline of each grid on a board of several, one colour per grid so the sudokus of a
+     whirlwind can be followed round. GRID_FALLBACKS in colors.ts carries these as literals, and is
+     what a PDF is printed in. */
+  --grid-1: #e8590c;   /* orange */
+  --grid-2: #1c7ed6;   /* blue */
+  --grid-3: #2f9e44;   /* green */
+  --grid-4: #c2255c;   /* raspberry */
+  --grid-5: #7048e8;   /* violet */
+  --grid-6: #0c8599;   /* teal */
+  --grid-7: #b5850b;   /* gold */
+  --grid-8: #8d5524;   /* brown */
+  --text-given: #1a1d23;
+  --text-entered: #2f6fd0;
+  --text-candidate: #98a0ae;
+  --text-mark: #2f6fd0;
+  /* Evidence roles. One colour per role, shared by every technique's diagram, so the legend is
+     learned once rather than once per technique. Each has a foreground for the mark and outline
+     and a wash for the pill behind it and the cell tint. */
+  --role-pattern: #2f6fd0;
+  --role-pattern-wash: #dbe8fa;
+  --role-set-a: #1f8a70;
+  --role-set-a-wash: #d4efe7;
+  --role-set-b: #8a5cd6;
+  --role-set-b-wash: #e6dcf8;
+  --role-pivot: #b8560f;
+  --role-pivot-wash: #fae0cc;
+  --role-pincer: #c2185b;
+  --role-pincer-wash: #fadbe6;
+  --role-fin: #a8620e;
+  --role-fin-wash: #fbe8cc;
+  --role-extra: #5c6470;
+  --role-extra-wash: #e8eaed;
+  --role-target: #c62828;
+  --role-target-wash: #fadcdc;
+  --role-placed: #1e7a3c;
+  --role-placed-wash: #d7f2e0;
+  --role-witness: #4c6b8a;
+  --role-witness-wash: #dde6ef;
+  --link: #3a4250;
+
+  /* The symbol palette, used when a board is drawn as colours rather than as glyphs.
+     
+     The first nine are what every 9x9 uses, so they are the ones that have to be told apart, and
+     they are chosen to be as far apart as nine colours can be: separated by lightness as well as
+     hue — which is why one of them is a brown — and checked with red-green colour blindness
+     simulated. A plain walk round the hue wheel is what was here before, and it put teal, cyan and
+     blue side by side, close enough that 6, 7 and 8 read as one colour. The last seven fill the
+     gaps for a bigger alphabet; sixteen is the cap because past it two symbols would have to share,
+     and a board you cannot read is worse than one made of digits.
+
+     The last seven were chosen a second time, because filling the gaps is not the same as filling
+     them well: on a 16x16 the violet and the plum measured 12.5 apart, which is a pair nobody could
+     separate at the size a pencil mark is drawn. They are now a search of their own — the nine are
+     held fixed, since every 9x9 depends on them — maximising the smallest CIEDE2000 distance across
+     all sixteen while keeping red-green colour blindness no worse than it already was. The closest
+     pair in the whole alphabet is now 21.8, which is 6-7 and therefore the ceiling: the nine cannot
+     be beaten without re-cutting them, and that would re-colour every 9x9 ever played. */
+  --symbol-1: #c8063a;   /* crimson */
+  --symbol-2: #f57500;   /* orange */
+  --symbol-3: #d0c807;   /* yellow */
+  --symbol-4: #00b068;   /* green */
+  --symbol-5: #10d4f6;   /* sky */
+  --symbol-6: #1851b6;   /* blue */
+  --symbol-7: #9d4df7;   /* violet */
+  --symbol-8: #f663b9;   /* pink */
+  --symbol-9: #692301;   /* brown */
+  --symbol-10: #436d03;   /* olive */
+  --symbol-11: #025050;   /* pine */
+  --symbol-12: #acb5d7;   /* periwinkle */
+  --symbol-13: #753875;   /* mulberry */
+  --symbol-14: #1e8f8f;   /* teal */
+  --symbol-15: #eaa29a;   /* salmon */
+  --symbol-16: #997a33;   /* bronze */
+
+}
+
+/*
+ * Dark is the app's default; light is used only when the system asks for it or the user picks it.
+ * The theme is chosen in JS and stamped on <html data-theme> before first paint, so this file needs
+ * no prefers-color-scheme query and the two palettes are never defined twice.
+ *
+ * The grid tokens are not a mechanical inversion. --line-thick carries the block structure and has
+ * to stay the strongest thing on the board, so it flips from near-black to near-white, while the
+ * tinted cell states stay low-chroma and dark enough that white digits still read on top of them.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #101318;
+  --panel: #191d24;
+  --surface-2: #242b35;
+  --control-bg: #232a34;
+  --border: #2b323d;
+  --text: #e4e8ee;
+  --muted: #939cab;
+  --accent: #6aa4f5;
+
+  --tone-error-bg: #3a1d1e;
+  --tone-error-fg: #ffb0b0;
+  --tone-error-border: #56292a;
+  --tone-info-bg: #172a44;
+
+  --host-ink: #f0c274;
+  --host-wash: #3a2c10;
+  --host-edge: #6b5423;
+  --tone-info-fg: #a8c9f7;
+  --tone-info-border: #24405f;
+  --tone-good-bg: #16341f;
+  --tone-good-fg: #8fdca4;
+  --tone-warn-fg: #e2b071;
+
+  --cell-bg: #1b2027;
+  --cell-overlap: #262c33;
+  --cell-selected: #1f4372;
+  --cell-selected-ring: #8cc0ff;
+  --cell-peer: #1b2b3c;
+  --cell-highlight: #4d411a;
+  --cell-changed: #1c412a;
+  --cell-marked: #3d2a4d;
+  --cell-error: #4f2224;
+  --cell-foreign: #12161b;
+  --line-thin: #39414d;
+  --line-thick: #d7dde6;
+  --grid-1: #ff8c42;   /* orange */
+  --grid-2: #4dabf7;   /* blue */
+  --grid-3: #69db7c;   /* green */
+  --grid-4: #f06595;   /* raspberry */
+  --grid-5: #9775fa;   /* violet */
+  --grid-6: #3bc9db;   /* teal */
+  --grid-7: #fcc419;   /* gold */
+  --grid-8: #d4a373;   /* brown */
+  --text-given: #e4e8ee;
+  --text-entered: #7fb4ff;
+  --text-candidate: #8a94a3;
+  --text-mark: #84b6ff;
+  /* Evidence roles, dark. Same hues, lifted for contrast against the dark cell background; the
+     washes go the other way and become dark tints rather than pale ones. */
+  --role-pattern: #7fb4ff;
+  --role-pattern-wash: #1e3352;
+  --role-set-a: #58cbaa;
+  --role-set-a-wash: #12382f;
+  --role-set-b: #b795f0;
+  --role-set-b-wash: #2d2145;
+  --role-pivot: #f0a05a;
+  --role-pivot-wash: #43290f;
+  --role-pincer: #f286ae;
+  --role-pincer-wash: #3f1c2b;
+  --role-fin: #e8b062;
+  --role-fin-wash: #40300f;
+  --role-extra: #98a0ae;
+  --role-extra-wash: #2b3038;
+  --role-target: #f08585;
+  --role-target-wash: #47201f;
+  --role-placed: #6cd18f;
+  --role-placed-wash: #143a24;
+  --role-witness: #93b0cc;
+  --role-witness-wash: #22303d;
+  --link: #c3cbd6;
+
+  /* The symbol palette, dark. The same sixteen colours in the same order, tuned again against this
+     background rather than lightened from the light ones: the two palettes are separate searches
+     because what is far apart on white is not what is far apart on #1b2027. This is the palette the
+     old one failed worst — two of its nine were, to a deuteranope, the same colour.
+
+     The last seven were re-searched here too, and this background was the worse of the two: the
+     green and the teal measured 14.2 apart, the sky and the slate 18.1, the violet and the plum
+     18.6. The closest pair is now 20.8. Keeping colour blindness exactly where it was turned out to
+     be unachievable at that separation, so it is within 1.5 of where it was — the judgement being
+     that a pair nobody can separate is a worse fault than one a deuteranope cannot, since the
+     second was already true of half this alphabet and no sixteen colours fix it. */
+  --symbol-1: #de5956;   /* crimson */
+  --symbol-2: #fca00c;   /* orange */
+  --symbol-3: #f8f676;   /* yellow */
+  --symbol-4: #4dbb91;   /* green */
+  --symbol-5: #a6ebff;   /* sky */
+  --symbol-6: #0174c7;   /* blue */
+  --symbol-7: #a57cff;   /* violet */
+  --symbol-8: #ff98cc;   /* pink */
+  --symbol-9: #835a00;   /* brown */
+  --symbol-10: #ebe7d6;   /* cream */
+  --symbol-11: #0e813c;   /* forest */
+  --symbol-12: #338f99;   /* teal */
+  --symbol-13: #9e4c7e;   /* mulberry */
+  --symbol-14: #8523e7;   /* purple */
+  --symbol-15: #f6bbac;   /* salmon */
+  --symbol-16: #a89b24;   /* olive */
+
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  outline: none;
+}
+
+/*
+ * flex-none + nowrap + hidden: each bar keeps exactly one row at every width. If one wrapped it
+ * would grow taller and shrink the board with it. There are two of them, split by what they act on
+ * — the application above, the board below — because one row holding both ran out of width on a
+ * 1080p screen as soon as a puzzle had a long name.
+ */
+.topbar {
+  flex: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.topbar h1 {
+  font-size: 15px;
+  margin: 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.topbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+/*
+ * The board's own bar: what is open, then the controls in groups divided by a rule. Only the
+ * identity on the left may shrink, and it does so by cutting the name short — the groups on the
+ * right are flex: none, so a long name can never push an action out of reach.
+ */
+.boardbar {
+  flex: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.boardbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.boardbar .identity {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.boardbar .identity > * {
+  flex: none;
+}
+
+.boardbar .identity > .origin {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.origin > .pid,
+.origin > .plabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.origin-note {
+  flex: none;
+  opacity: 0.75;
+}
+
+.boardbar .group {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.topbar .spacer {
+  flex: 1;
+}
+
+.check {
+  user-select: none;
+  cursor: pointer;
+}
+
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--control-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.stat {
+  color: var(--muted);
+}
+
+.state {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--surface-2);
+}
+.state-solved {
+  background: var(--tone-good-bg);
+  color: var(--tone-good-fg);
+}
+.state-invalid {
+  background: var(--tone-error-bg);
+  color: var(--tone-error-fg);
+}
+
+/*
+ * The status line is always in the DOM at a constant height, empty or not, so that showing a
+ * message never changes how much room is left for the board. Long messages are clipped with an
+ * ellipsis and carry the full text in the title attribute rather than wrapping onto a second line.
+ */
+.statusrow {
+  flex: none;
+  height: 26px;
+  line-height: 26px;
+  padding: 0 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid transparent;
+}
+
+.statusrow.error {
+  background: var(--tone-error-bg);
+  color: var(--tone-error-fg);
+  border-bottom-color: var(--tone-error-border);
+}
+
+.statusrow.busy {
+  background: var(--tone-info-bg);
+  color: var(--tone-info-fg);
+  border-bottom-color: var(--tone-info-border);
+}
+
+.columns {
+  display: grid;
+  /* The library column carries a puzzle's label now, which is free text and the thing you pick a
+     puzzle out by, so it has half again the room the bare ids needed. */
+  grid-template-columns: 390px minmax(0, 1fr) 320px;
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* A column, so the colour legend can sit under the board rather than beside it. With nothing but
+   the svg in it this centres exactly as it did when it was a row. */
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 0;
+}
+
+/*
+ * The svg fills the board area and centres its drawing inside it via preserveAspectRatio, so the
+ * rendered puzzle is as large as the shorter side allows. It follows that the board area's size
+ * must be stable — see .statusrow and .topbar above, both of which are pinned for that reason.
+ */
+.board svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+h3 {
+  font-size: 13px;
+  margin: 16px 0 6px;
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 12px;
+}
+.good {
+  color: var(--tone-good-fg);
+}
+.warn {
+  color: var(--tone-warn-fg);
+}
+.error {
+  color: var(--tone-error-fg);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list.nested {
+  margin: 2px 0 8px 10px;
+  border-left: 2px solid var(--border);
+  padding-left: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.row > span:first-child {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.row.active {
+  background: var(--cell-selected);
+}
+
+.row.static {
+  cursor: default;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* The shape a puzzle is laid out on, in the five characters a row has space for. Outlined rather
+   than filled, so that the two tags on a puzzle row do not read as one thing said twice. */
+.tag.shape {
+  background: none;
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: nowrap;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 8px 0 12px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.steps .index {
+  flex: none !important;
+  width: 28px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps .row > span:nth-child(2) {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* square icon button, sized to sit level with the other topbar controls */
+/*
+ * Which backend answered, beside the title.
+ *
+ * Only ever drawn when it is not the published one, so it is allowed to be loud. Against the Pi
+ * there is nothing here at all — a marker that is present most of the time is furniture, and
+ * furniture is not read. `HostTag` in @multisudoku/shared is the component; both apps carry these
+ * rules, the way both carry .theme-toggle.
+ */
+.hosttag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: -6px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--host-edge);
+  background: var(--host-wash);
+  color: var(--host-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  cursor: default;
+}
+
+.hostdot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.theme-toggle {
+  width: 32px;
+  padding: 5px 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ---- library: collections you can edit, and the puzzle that is open ---------------------- */
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.panel-head h2 {
+  flex: 1;
+}
+
+/* small square button for the actions that sit beside a collection */
+button.icon {
+  width: 24px;
+  padding: 2px 0;
+  text-align: center;
+  line-height: 1;
+  flex: none;
+}
+
+/* Where a row has no action of its own — a built-in shape is one nothing may do anything to — the
+   space the button would have taken is held open, so one list's rows still line up. */
+.icon.placeholder {
+  width: 24px;
+  flex: none;
+}
+
+/* a row and the buttons that act on it: a collection, a stored puzzle, a saved shape */
+.row-with-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.row-with-actions > .row {
+  flex: 1;
+  min-width: 0;
+}
+
+.collection-edit {
+  display: flex;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.collection-edit input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A puzzle is identified by its id, so the id is what the row shows. Monospace because these are
+   read and compared character by character, not skimmed. */
+.pid {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+}
+
+/* A puzzle's name, where an id would otherwise be. Prose rather than a hash, so it is not set in
+   the monospace the id uses — that difference is what says at a glance whether a row is showing
+   something somebody chose or the content hash standing in for it. */
+.plabel {
+  font-size: 13px;
+}
+
+/* Whichever of the two is showing takes the slack, so the tags line up down the right edge of the
+   listing — which is what makes a column of shapes and ratings scannable rather than ragged. */
+.row.puzzle > .pid,
+.row.puzzle > .plabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* Reading the next hundred. Sits in the listing rather than above it, because it is the end of
+   what has been read. */
+.row.more {
+  justify-content: space-between;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* the row for the puzzle currently on the board stays marked, so it is clear what is open */
+.row.puzzle.open {
+  border-color: var(--accent);
+  background: var(--accent-soft, rgba(120, 160, 255, 0.16));
+  font-weight: 600;
+}
+
+/* ---- what is on the board, and whether it takes writes ----------------------------------- */
+
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.origin.readonly {
+  background: var(--surface-2, rgba(128, 128, 128, 0.18));
+  color: var(--muted);
+}
+
+.origin.draft {
+  background: var(--accent-soft, rgba(120, 160, 255, 0.16));
+  color: var(--text);
+}
+
+/* A read-only board still shows a selection and highlights, so it is not greyed out — the cue is
+   the cursor and the badge in the topbar rather than making the puzzle hard to look at. */
+.board.readonly .cell {
+  cursor: default;
+}
+
+/* ---- rating the store: a job measured in days, not a request you wait on ------------------- */
+
+.rating-run {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rating-run h3 {
+  margin: 0;
+}
+
+.rating-run select {
+  width: 100%;
+}
+
+/* a difficulty the source claimed rather than one this engine measured */
+.tag.claimed {
+  opacity: 0.65;
+  font-style: italic;
+}
+
+/* ---- rating the store: a job measured in days, not a request you wait on ------------------- */
+
+.rating-run {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rating-run h3 {
+  margin: 0;
+}
+
+.rating-run select {
+  width: 100%;
+}
+
+/* a difficulty the source claimed rather than one this engine measured */
+.tag.claimed {
+  opacity: 0.65;
+  font-style: italic;
+}
+
+/* ---- naming a whole collection at once ------------------------------------------------------ */
+
+/* Sits between the collection and its puzzles, because that is what it acts on. Indented with the
+   listing under it so it reads as belonging to the open collection rather than to the panel. */
+.label-tools {
+  padding: 4px 0 4px 12px;
+}
+
+/* Three of them now, which is one more than a sidebar row has space for side by side. */
+.label-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.label-series-row {
+  display: flex;
+  gap: 4px;
+}
+
+.label-series {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label-actions button,
+.label-series-row button {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The scheme takes what is left; the date takes what a date needs. Two rows rather than one,
+   because a date input is as wide as it is and the panel is a sidebar. */
+.label-series-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.label-series-row input {
+  flex: none;
+}
+
+.label-tools p {
+  margin: 4px 0 0;
+}
+
+/* The tick on a puzzle row. Sized down and given no shrink, so a row that is already tight with a
+   name, a shape and a rating does not squeeze it into nothing. */
+.pick {
+  flex: none;
+  margin: 0 2px 0 0;
+}
+
+/* "n selected" sits on the same line as the button it feeds, and takes the space the button does
+   not need. */
+.pick-all {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-all input {
+  flex: none;
+  margin: 0;
+}
+
+/* Picking where some puzzles should go. Used in two places — under the collection for a whole
+   filtered set, and in place of a row for one puzzle — so it stacks rather than assuming either. */
+.move-puzzles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.move-puzzles select {
+  width: 100%;
+}
+
+.move-puzzles label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.move-puzzles label input {
+  flex: none;
+  margin: 0;
+}
+
+.move-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.move-actions button {
+  flex: 1;
+  min-width: 0;
+}
+
+.move-puzzles p {
+  margin: 0;
+}
+
+/* ---- making puzzles: a search with no bound on it, so it reads like the rating pass ---------- */
+
+.generate-run {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.generate-run h3 {
+  margin: 0;
+}
+
+.generate-run select {
+  width: 100%;
+}
+
+/* The levels to make, as a list you tick rather than a menu you choose from: wanting several and
+   not all of them is the ordinary case. Two columns, because five of them down one is taller than
+   everything else in the panel put together. */
+.generate-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 0;
+  padding: 4px 8px 6px;
+}
+
+.generate-levels legend {
+  padding: 0 4px;
+}
+
+.generate-levels label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.generate-levels input {
+  flex: none;
+  margin: 0;
+}
+
+/* The count and what it counts are one question — "ten of each" — so they sit on one line. The
+   input takes only what a four-digit number needs; the ceiling is a thousand. */
+.generate-ask {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.generate-ask label {
+  flex: 1;
+  min-width: 0;
+}
+
+.generate-ask input {
+  width: 5.5ch;
+  flex: none;
+}
+
+/* One chip per level the run is making, so that a rare target still outstanding is visible next to
+   the common ones that filled up in the first second. */
+.generate-quotas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* .tag sets its own colour and is defined after .good and .warn, so a toned chip has to say so
+   here or it comes out muted like every other tag. */
+.tag.good {
+  color: var(--tone-good-fg);
+}
+
+.tag.warn {
+  color: var(--tone-warn-fg);
+  margin-left: 6px;
+}
+
+/* what the run made so far, as links to open them. Short by design — the rest are in the
+   collection, which is directly above. */
+.generate-run .list.nested {
+  max-height: 20vh;
+  overflow-y: auto;
+}
+
+/* The difficulty in the header. A stale one is shown rather than hidden, but is visibly not a
+   claim about the catalogue that is running. */
+.stat.rating {
+  font-weight: 600;
+}
+
+.stat.rating.stale {
+  opacity: 0.6;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ---- library filters, and the colour legend ---------------------------------------------- */
+
+/*
+ * Difficulty, shape and total score, above the collections. They narrow the puzzles inside a
+ * collection rather than the collection list, so the count beside a collection stays what it holds.
+ *
+ * The row wraps, because the panel is 260px wide and four controls across it would leave each of
+ * them too narrow to read: the selects take the first line and the score range the second.
+ */
+.library .filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 8px;
+}
+
+.library .filters select {
+  flex: 1 1 7em;
+  min-width: 0;
+}
+
+.score-range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 10em;
+  min-width: 0;
+}
+
+.score-range .score {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--control-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  /* the spinners are worth less than the two digits they cover at this width */
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.score-range .score::-webkit-outer-spin-button,
+.score-range .score::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.score-dash {
+  flex: none;
+  color: var(--muted);
+}
+
+/*
+ * Which key writes which colour.
+ *
+ * Colour mode takes the glyphs off the board, so without this the keyboard is guesswork: nothing
+ * on screen would connect the `4` key to the green square it produces. Wraps rather than scrolls —
+ * sixteen chips fit under a board at any width the builder is usable at.
+ */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 4px 0;
+}
+
+.legend-key {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--control-bg);
+  line-height: 1;
+}
+
+.legend-swatch {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.legend-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * A legend that cannot be clicked is still a legend. With no cell selected — which is how the board
+ * starts — every chip is disabled, and dimming them all to 45% is what makes two hues look alike
+ * exactly when someone is still working out which is which. The swatch keeps its colour; the label
+ * carries "not pressable".
+ */
+button.legend-key:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+button.legend-key:disabled .padswatch,
+button.legend-key:disabled .legend-swatch {
+  opacity: 0.9;
+}
+
+button.legend-key:disabled .legend-label {
+  opacity: 0.45;
+}
+
+/* ---- the shape editor -------------------------------------------------------------------- */
+
+/*
+ * Takes the place of the three working columns while it is open, and keeps their proportions: the
+ * controls where the library sits, the figure where the board sits, and saving where the inspector
+ * sits. Nothing about a shape belongs on the board's own toolbar, so the editor is a view rather
+ * than a dialog over one.
+ */
+.shapes {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr) 320px;
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+  min-height: 0;
+  outline: none;
+}
+
+.shape-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  min-height: 0;
+}
+
+/*
+ * overflow visible so a grid dragged past the frame is still drawn. The viewBox is padded by a
+ * block, so that only happens on a long drag, and the drawing snapping back is the cue that the
+ * figure has been brought back to the corner.
+ */
+.shape-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  touch-action: none;
+}
+
+.shape-block {
+  fill: var(--surface-2);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+/* a block two grids share: the whole point of composing them, so it is the one thing tinted */
+.shape-block.shared {
+  fill: var(--cell-marked);
+}
+
+.shape-grid rect {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.shape-grid text {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.shape-grid.selected rect {
+  stroke: var(--accent);
+}
+
+.shape-grid.selected text {
+  fill: var(--accent);
+}
+
+/* invisible, and the only thing the pointer talks to */
+.shape-handle {
+  fill: transparent;
+  cursor: grab;
+}
+
+.shape-handle:active {
+  cursor: grabbing;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.field select,
+.field input {
+  color: var(--text);
+}
+
+.field input {
+  font: inherit;
+  background: var(--control-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+.shape-actions {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+
+/* ---- accounts -------------------------------------------------------------------------------
+   Two columns rather than the shape editor's three: there is no canvas here, so the list and the
+   form are the whole screen. The same widths as the panels either side of the board, so moving
+   between the two does not move anything under the pointer. */
+
+.accounts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 12px;
+  padding: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.accounts .panel-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* the switch reads as the important word in the row, so it is coloured rather than merely present */
+.tag.admin {
+  background: var(--tag-admin-bg, #3b3160);
+  color: var(--tag-admin-fg, #d6cbff);
+}
+
+.tag.disabled {
+  background: var(--tag-disabled-bg, #4a3030);
+  color: var(--tag-disabled-fg, #f0bdbd);
+}
+
+/* a disabled row is still readable — it is how somebody is let back in — but should not look live */
+.accounts .row .name.muted {
+  text-decoration: line-through;
+}
+
+.field.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.field.check input {
+  width: auto;
+}

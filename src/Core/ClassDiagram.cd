@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="SudokuLib.Cell">
+    <Position X="5.5" Y="5.5" Width="2" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="SudokuLib.Cell.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Cell.cs</NewMemberFileName>
+        </TypeIdentifier>
+        <Lollipop Position="0.2" />
+      </Class>
+    </NestedTypes>
+    <AssociationLine Name="Sudoku" Type="SudokuLib.Sudoku" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="5.875" Y="5.5" />
+        <Point X="5.875" Y="2.687" />
+        <Point X="10" Y="2.687" />
+      </Path>
+    </AssociationLine>
+    <AssociationLine Name="Rows" Type="SudokuLib.Partition" FixedToPoint="true">
+      <Path>
+        <Point X="7.5" Y="7" />
+        <Point X="10.75" Y="7" />
+      </Path>
+    </AssociationLine>
+    <AssociationLine Name="Partitions" Type="SudokuLib.Partition" FixedToPoint="true">
+      <Path>
+        <Point X="7.5" Y="6.188" />
+        <Point X="10.75" Y="6.188" />
+      </Path>
+    </AssociationLine>
+    <AssociationLine Name="Value" Type="SudokuLib.Symbol" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="5.5" Y="5.875" />
+        <Point X="5.125" Y="5.875" />
+        <Point X="5.125" Y="1.562" />
+        <Point X="5.5" Y="1.562" />
+      </Path>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>IJAmAkAAAABCAEIEAAIAAIQAAAABAQAAAgAgAABAAAA=</HashCode>
+      <FileName>Cell.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Sudoku" />
+      <Property Name="Value" />
+    </ShowAsAssociation>
+    <ShowAsCollectionAssociation>
+      <Property Name="Rows" />
+      <Property Name="Partitions" />
+      <Property Name="Cols" />
+      <Property Name="Blocks" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="SudokuLib.Partition">
+    <Position X="10.75" Y="5.5" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="SudokuLib.Partition.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Partition.cs</NewMemberFileName>
+        </TypeIdentifier>
+        <Lollipop Position="0.2" />
+      </Class>
+    </NestedTypes>
+    <AssociationLine Name="Sudoku" Type="SudokuLib.Sudoku" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="13.75" Y="6" />
+        <Point X="14.125" Y="6" />
+        <Point X="14.125" Y="1.687" />
+        <Point X="13" Y="1.687" />
+      </Path>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AISCAEAEAABAEBAVCACAAA0gIAARAQBEAUAIAQACACA=</HashCode>
+      <FileName>Partition.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Sudoku" />
+    </ShowAsAssociation>
+    <Lollipop Orientation="Right" Position="1.118" />
+  </Class>
+  <Class Name="SudokuLib.Sudoku">
+    <Position X="10" Y="1" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="SudokuLib.Sudoku.State" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Sudoku.cs</NewMemberFileName>
+        </TypeIdentifier>
+        <Lollipop Position="0.2" />
+      </Class>
+    </NestedTypes>
+    <AssociationLine Name="Cells" Type="SudokuLib.Cell" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="10" Y="3.125" />
+        <Point X="6.312" Y="3.125" />
+        <Point X="6.312" Y="5.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true" ManuallySized="true">
+        <Position X="-1.607" Y="2.416" Height="0.182" Width="0.619" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="Rows" Type="SudokuLib.Partition" FixedToPoint="true">
+      <Path>
+        <Point X="11.438" Y="3.843" />
+        <Point X="11.438" Y="5.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.315" Y="0.846" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="Cols" Type="SudokuLib.Partition" FixedFromPoint="true">
+      <Path>
+        <Point X="12" Y="3.843" />
+        <Point X="12" Y="5.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.273" Y="0.846" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="Blocks" Type="SudokuLib.Partition" FixedFromPoint="true">
+      <Path>
+        <Point X="12.625" Y="3.843" />
+        <Point X="12.625" Y="5.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.315" Y="0.846" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="AllPartitions" Type="SudokuLib.Partition" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="13" Y="2.438" />
+        <Point X="13.25" Y="2.438" />
+        <Point X="13.25" Y="5.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.551" Y="1.471" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="EmptyCells" Type="SudokuLib.Cell" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="10" Y="3.562" />
+        <Point X="6.625" Y="3.562" />
+        <Point X="6.625" Y="5.5" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-1.871" Y="1.624" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="Symbols" Type="SudokuLib.Symbol" ManuallyRouted="true">
+      <Path>
+        <Point X="10" Y="1.531" />
+        <Point X="7.75" Y="1.531" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="1.31" Y="0.11" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AIQEAEUEABBAgEAEiArAAIAiAAAAAAAAAkAAASIEAEA=</HashCode>
+      <FileName>Sudoku.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="Cells" />
+      <Property Name="Rows" />
+      <Property Name="Cols" />
+      <Property Name="Blocks" />
+      <Property Name="Symbols" />
+      <Property Name="AllPartitions" />
+      <Property Name="EmptyCells" />
+    </ShowAsCollectionAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Struct Name="SudokuLib.Symbol" Collapsed="true">
+    <Position X="5.5" Y="1.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAEgQAAAAAAAAAAAIAAAAFgAAEAAiA=</HashCode>
+      <FileName>Symbol.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Struct>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

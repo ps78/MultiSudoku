@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The engine's file exports that need a third-party library. Kept out of SudokuLib so that the
+    engine itself depends on nothing but the framework, which is what lets it be compiled to
+    WebAssembly and run in the browser (src/Wasm).
+  -->
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\SudokuLib.csproj" />
+  </ItemGroup>
+
+</Project>

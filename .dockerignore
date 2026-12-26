@@ -1,0 +1,34 @@
+# What the backend image does not need. Keeping the build context small matters more than usual
+# here, because the Pi builds the image itself.
+
+# Build output
+**/bin
+**/obj
+**/dist
+**/node_modules
+**/TestResults
+
+# Repository and tooling state
+.git
+.github
+.vs
+.vscode
+.run
+.claude
+
+# The UI sources are in the context now: the image serves both front ends from the same origin as
+# the API, so the node stage builds them here. Only the sources - node_modules and dist are excluded
+# above, and the image carries the built output rather than either.
+
+# Tests are not published into the image
+tests
+
+# The players-forum corpus is 670 MB on disk and git-ignored anyway. Everything else under
+# Resources is about half a megabyte together, and shipping it is what lets a fresh container
+# seed itself instead of starting empty.
+Resources/playersforum_hardest_2010/*.txt
+
+# A database is volume data. It must never end up inside an image.
+*.db
+*.db-wal
+*.db-shm

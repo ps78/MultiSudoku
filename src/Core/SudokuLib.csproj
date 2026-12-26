@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    No package references, on purpose: the engine is compiled to WebAssembly as well as run on the
+    server (src/Wasm), and a dependency here is a dependency in every browser that loads it. The
+    Excel writer, which needs ClosedXML, lives in src/Export for that reason.
+  -->
+  <PropertyGroup>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+</Project>

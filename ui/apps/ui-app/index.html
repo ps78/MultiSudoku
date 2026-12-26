@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MultiSudoku</title>
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" type="image/png" />
+
+    <!-- iOS neither reads the manifest's icons nor masks them, so it gets its own flattened one. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MultiSudoku" />
+
+    <!-- The manifest carries one theme colour and the app has two. These are what the status bar
+         and the address bar actually follow, so they track the scheme the same way the page does. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1014" />
+    <script>
+      // Sets the theme before first paint, so the page never flashes the wrong one. Kept in sync
+      // with resolveTheme() in @multisudoku/shared: ask whether the system wants LIGHT, because a
+      // system with no preference matches neither query and must land on dark.
+      (function () {
+        try {
+          var stored = localStorage.getItem('multisudoku:theme');
+          var pref = stored === 'light' || stored === 'dark' ? stored : 'system';
+          var light =
+            pref === 'light' ||
+            (pref === 'system' &&
+              !!window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: light)').matches);
+          document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+
+      // And the background, for the same reason and in the same way. Kept in sync with
+      // background.ts, whose BACKGROUNDS list is where these names and paths come from: the app
+      // restates this on mount, so a mismatch here is a flash rather than a wrong picture.
+      (function () {
+        var images = {
+          none: null,
+          pastel: '/backgrounds/pastel.webp',
+          violet: '/backgrounds/violet.webp',
+          rose: '/backgrounds/rose.webp',
+          midnight: '/backgrounds/midnight.webp',
+          neon: '/backgrounds/neon.webp',
+          magenta: '/backgrounds/magenta.webp',
+          crimson: '/backgrounds/crimson.webp',
+        };
+        var id = 'pastel';
+        try {
+          var stored = localStorage.getItem('multisudoku:background');
+          if (stored && Object.prototype.hasOwnProperty.call(images, stored)) id = stored;
+        } catch (e) {
+          /* storage unavailable; the default stands */
+        }
+        var url = images[id];
+        document.documentElement.style.setProperty(
+          '--app-image', url ? 'url("' + url + '")' : 'none');
+        document.documentElement.setAttribute('data-background', id);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

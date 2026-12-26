@@ -1,0 +1,9 @@
+﻿global using SudokuLib.Strategies;
+global using SudokuLib.Strategies.Advanced;
+global using SudokuLib.Strategies.Intermediate;
+global using SudokuLib.Strategies.Beginner;
+global using SudokuLib.Strategies.Expert;
+global using SudokuLib.Strategies.Explain;
+global using SudokuLib.POCOs;
+global using SudokuLib.Build;
+global using SudokuLib.Interfaces;

@@ -1,0 +1,27 @@
+{
+  "photo": "partial002.jpg",
+  "device": "Pixel 8",
+  "kind": "partial",
+  "corners": [
+    [
+      352.4,
+      1404.2
+    ],
+    [
+      2597.9,
+      1343.1
+    ],
+    [
+      2631.5,
+      3540.3
+    ],
+    [
+      441.6,
+      3590.8
+    ]
+  ],
+  "clues": ".5..4..6.4.......5..72854....1.2.6..9.45.63.1..5.1.2....39671..2.......9.4..3..7.",
+  "entries": "...7..9.....69.....9..............5..2..7..8..........5............5..3...9..25..",
+  "pencilMarks": false,
+  "notes": "\"Sudoku mittel\", entries in pen; a pencil dot beside the printed 1 in r5c9. Corners found by the detector at 1600 px and checked by eye at full size."
+}

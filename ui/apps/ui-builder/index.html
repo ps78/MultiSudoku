@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MultiSudoku Builder</title>
+    <script>
+      // Sets the theme before first paint, so the page never flashes the wrong one. Kept in sync
+      // with resolveTheme() in @multisudoku/shared: ask whether the system wants LIGHT, because a
+      // system with no preference matches neither query and must land on dark.
+      (function () {
+        try {
+          var stored = localStorage.getItem('multisudoku:theme');
+          var pref = stored === 'light' || stored === 'dark' ? stored : 'system';
+          var light =
+            pref === 'light' ||
+            (pref === 'system' &&
+              !!window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: light)').matches);
+          document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+global using SudokuLib;
+global using SudokuLib.Build;
+global using SudokuLib.Interfaces;
+global using SudokuLib.POCOs;
+global using SudokuLib.Strategies;
+global using SudokuLib.Data.Constraints;
+global using SudokuLib.Data.Entities;
+global using SudokuLib.Data.Repositories;
+global using Microsoft.EntityFrameworkCore;

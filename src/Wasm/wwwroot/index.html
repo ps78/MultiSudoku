@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine benchmark</title>
+  <style>
+    :root {
+      --bg: #14161a;
+      --fg: #e6e8eb;
+      --muted: #9aa1ab;
+      --line: #2c3036;
+      --accent: #6ea8fe;
+      --good: #6fcf97;
+      --bad: #f2994a;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fbfbfc;
+        --fg: #1d2127;
+        --muted: #5c6470;
+        --line: #dde1e6;
+        --accent: #1f6feb;
+        --good: #1a7f37;
+        --bad: #bc4c00;
+        color-scheme: light;
+      }
+    }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+           font: 14px/1.45 system-ui, sans-serif; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    p, .muted { color: var(--muted); margin: 4px 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+    button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line);
+             background: transparent; color: var(--fg); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button:disabled { opacity: .5; }
+    label { display: inline-flex; gap: 4px; align-items: center; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td.num, th.num { text-align: right; }
+    .slower { color: var(--bad); }
+    .faster { color: var(--good); }
+    textarea { width: 100%; box-sizing: border-box; height: 10em; background: transparent;
+               color: var(--fg); border: 1px solid var(--line); font: 12px ui-monospace, monospace; }
+    h2 { font-size: 15px; margin: 18px 0 6px; }
+  </style>
+</head>
+<body>
+  <h1>Engine benchmark</h1>
+  <p>The solver compiled to WebAssembly, timed in this browser on the same set as
+     <code>multisudoku engine-bench</code>. Each call is timed inside the engine.</p>
+  <p id="status" class="muted">Loading the runtime…</p>
+
+  <div class="controls">
+    <button id="run" class="primary" disabled>Run</button>
+    <label><input type="checkbox" name="task" value="solve" checked> solve</label>
+    <label><input type="checkbox" name="task" value="hint" checked> hint</label>
+    <label><input type="checkbox" name="task" value="human" checked> human</label>
+    <label><input type="checkbox" id="crosses" checked> crosses</label>
+    <label><input type="checkbox" id="nines" checked> 9x9</label>
+  </div>
+
+  <h2>Summary</h2>
+  <div class="scroll">
+    <table id="summary">
+      <thead><tr><th>task</th><th>shape</th><th class="num">count</th><th class="num">total ms</th>
+        <th class="num">mean ms</th><th class="num">max ms</th><th class="num">× native</th><th>slowest</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>Copy</h2>
+  <textarea id="copy" readonly></textarea>
+
+  <h2>Every call</h2>
+  <div class="scroll">
+    <table id="results">
+      <thead><tr><th>puzzle</th><th>task</th><th class="num">ms</th><th class="num">native ms</th>
+        <th class="num">×</th><th>detail</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

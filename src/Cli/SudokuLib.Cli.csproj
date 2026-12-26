@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>multisudoku</AssemblyName>
+    <RootNamespace>SudokuLib.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Api\SudokuLib.Api.csproj" />
+    <ProjectReference Include="..\Data\SudokuLib.Data.csproj" />
+    <ProjectReference Include="..\Engine\SudokuLib.Engine.csproj" />
+    <ProjectReference Include="..\Export\SudokuLib.Export.csproj" />
+  </ItemGroup>
+
+</Project>

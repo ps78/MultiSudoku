@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A throwaway-grade experiment kept for later: does a 3D Sudoku cube work on this engine?
+    Deliberately not in MultiSudoku.sln, so it never touches the build or test baseline.
+    See README.md here and docs/cube-plan.md.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Core\SudokuLib.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,27 @@
+{
+  "photo": "empty001.jpg",
+  "device": "Pixel 8",
+  "kind": "empty",
+  "corners": [
+    [
+      649.1,
+      1444.1
+    ],
+    [
+      2804.7,
+      1382.2
+    ],
+    [
+      2809.7,
+      3466.6
+    ],
+    [
+      749.3,
+      3488.5
+    ]
+  ],
+  "clues": ".4.7.6.8.8...3...7...5.9...6.5...4.2.3.....7.2.4...3.5...3.8...1...5...6.9.1.7.2.",
+  "entries": ".................................................................................",
+  "pencilMarks": false,
+  "notes": "\"Sudoku schwer\". The neighbouring grid is half in frame on the left and last week's solutions on the right. A stain in r8c2. Corners found by the detector at 1600 px and checked by eye at full size."
+}

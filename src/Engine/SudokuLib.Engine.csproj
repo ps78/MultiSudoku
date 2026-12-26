@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The engine as a client calls it: a geometry recipe and value strings in, JSON out. An ordinary
+    library so that it can be tested and benchmarked natively; src/Wasm is a thin shell that exports
+    it to JavaScript. Nothing here may need anything a browser does not have.
+  -->
+  <PropertyGroup>
+    <RootNamespace>SudokuLib.Engine</RootNamespace>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\SudokuLib.csproj" />
+  </ItemGroup>
+
+</Project>

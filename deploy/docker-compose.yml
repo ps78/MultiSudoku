@@ -1,0 +1,189 @@
+# The project name is pinned rather than taken from the directory, so that the containers, the
+# network and the volume are all named multisudoku_* wherever this is deployed and cannot collide
+# with anything else on the same host.
+name: multisudoku
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: multisudoku-api:latest
+    restart: unless-stopped
+
+    # ---- being a good neighbour ------------------------------------------------------------
+    # AndromedaPI has four cores and runs SabaiThai (api, postgres, cloudflared) and InfluxDB
+    # alongside this, none of them with a limit of their own: they assume the machine is idle.
+    # This one does not get to assume that. Rating is the reason — it is deliberately parallel
+    # and will take every core it is offered, for hours, which on an unconstrained container
+    # means the neighbours are fighting it for the CPU the whole time.
+    #
+    # A hard ceiling of three cores leaves one for everything else no matter what this is doing,
+    # and the lowered share means that even within those three it yields when the machine is busy.
+    cpus: ${MULTISUDOKU_CPUS:-3}
+    cpu_shares: 512
+
+    # Not because this needs 4 GB — it does not — but because a cgroup limit is what makes the
+    # kernel kill *this* process when something runs away. Without one, the OOM killer chooses by
+    # its own reckoning across the whole machine, and postgres is a fine candidate.
+    mem_limit: ${MULTISUDOKU_MEMORY:-4g}
+
+    # Loopback by default. The player is a phone-sized app and is not much use bound to localhost,
+    # but opening a port to a network is a decision rather than a default — set MULTISUDOKU_BIND to
+    # 0.0.0.0 in .env when that is what you want.
+    ports:
+      - "${MULTISUDOKU_BIND:-127.0.0.1}:${MULTISUDOKU_PORT:-8081}:8080"
+
+    # ---- what it is allowed to do ----------------------------------------------------------
+    # The API is reachable from the internet now, so the question stops being "is this process
+    # well behaved" and becomes "what can somebody who owns this process reach". These four lines
+    # are the answer, and none of them costs anything: a .NET web server binding a high port needs
+    # no capabilities at all, writes only to the volume, and never execs anything.
+    #
+    # read_only makes the whole filesystem immutable except the volume and the tmpfs below, which
+    # is what turns "write a web shell and run it" into an error message. If the container ever
+    # fails to start after a framework upgrade, this is the line to suspect first - take it out,
+    # find what it wanted to write, and give that a tmpfs rather than leaving it off.
+    read_only: true
+
+    # .NET and SQLite both want somewhere to put a temporary file. Small, and noexec so that
+    # somewhere writable is not also somewhere runnable.
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+
+    cap_drop:
+      - ALL
+
+    # No setuid binary can gain anything, so a process that escapes the app user stays that user.
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      # Both stores live on the volume and nowhere else. Two files, because only the first one is
+      # ever replaced from the development machine: './pi.sh push-db' overwrites the corpus, and
+      # the record of who plays here and what they have solved has to survive that.
+      MULTISUDOKU_DB: /data/multisudoku.db
+      MULTISUDOKU_USER_DB: /data/multisudoku.user.db
+
+      # Migrations and the seeds run on every start; all of them are idempotent. The import runs
+      # only when the corpus is empty, so a fresh volume comes up with the bundled corpora in it
+      # rather than with nothing. Set to false to require an explicit 'multisudoku import'.
+      Store__ImportWhenEmpty: "${MULTISUDOKU_IMPORT_WHEN_EMPTY:-true}"
+
+      ASPNETCORE_ENVIRONMENT: Production
+
+      # Who may use the admin surface, checked by the host itself rather than taken on trust from a
+      # header. Without these two the admin endpoints refuse everybody, including the account
+      # screen, and the player side carries on working - which is the right way round for a value
+      # that might be missing. See Auth/AccessVerifier.cs.
+      Auth__Access__Team: "${MULTISUDOKU_ACCESS_TEAM:-}"
+      Auth__Access__Audience: "${MULTISUDOKU_ACCESS_AUDIENCE:-}"
+
+      # An Access service token that counts as an administrator, by its Client ID - the value
+      # Cloudflare puts in the assertion's common_name. This is what lets something that is not a
+      # browser through the admin gate: the dev server behind run_builder.ps1, or a script.
+      #
+      # The Client ID only. The matching secret belongs on the machine making the calls and must
+      # never be here: the host does not check it and could not - what it verifies is Cloudflare's
+      # signature over an assertion the secret was already spent obtaining.
+      #
+      # Indexed, because the setting is a list. A second token would be __1.
+      Auth__Access__ServiceTokens__0: "${MULTISUDOKU_ACCESS_SERVICE_TOKEN:-}"
+
+      # The hostname the builder is served on. Everything else gets the player app. This has to be
+      # the hostname the Access application covers, or the builder is published to nobody.
+      Ui__BuilderHost: "${MULTISUDOKU_BUILDER_HOST:-}"
+
+      # The transactional mail provider. With no key the host falls back to writing one-time codes
+      # into its own log and says so on the way up, which means nobody can sign in.
+      Mail__ApiKey: "${MULTISUDOKU_MAIL_KEY:-}"
+      Mail__From: "${MULTISUDOKU_MAIL_FROM:-}"
+
+      # What .NET believes the machine's width to be, and so what a rating run spreads itself over
+      # and how many GC heaps it keeps. It is inferred from the cgroup CPU quota, but stating it
+      # removes the question — keep it equal to `cpus` above.
+      DOTNET_PROCESSOR_COUNT: ${MULTISUDOKU_CPUS:-3}
+
+    volumes:
+      - data:/data
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ---- the way in ---------------------------------------------------------------------------
+  # Our own cloudflared rather than hostnames hung off the one SabaiThai runs, for two reasons. The
+  # neighbourly one: everything this project owns starts and stops together, and nothing here
+  # depends on somebody else's container staying up. The practical one: a container in another
+  # compose project cannot reach this one on 127.0.0.1, so borrowing that tunnel would mean
+  # publishing the port to the LAN again — which is the door the whole authentication branch was
+  # about closing.
+  #
+  # It reaches the API over this project's own network, by service name, so nothing has to be
+  # published at all for the tunnel to work. The loopback publish above stays for the health check
+  # and for 'pi.sh status'.
+  #
+  # Behind a profile, so that an installation with no token does not sit in a restart loop forever.
+  # 'pi.sh' passes --profile tunnel exactly when a token is configured.
+  tunnel:
+    profiles:
+      - tunnel
+
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+
+    # Dashboard-managed: the ingress rules - which hostname goes to which service - live in the
+    # Cloudflare Zero Trust dashboard rather than in a config file here, which is also how the
+    # SabaiThai tunnel on this machine is set up. The token is the whole credential.
+    command: tunnel --no-autoupdate run
+    environment:
+      # Not the ':?' form that refuses to interpolate when it is empty. That reads as the safe
+      # choice and is not: compose interpolates the whole file whatever it has been asked to do, so
+      # a missing token stops 'compose build' and 'compose ps' as well, and an unrelated image build
+      # failing on a credential it does not use is a bad way to find out. The profile above is what
+      # actually keeps cloudflared from running without one, and warn_configuration is what says so.
+      TUNNEL_TOKEN: "${MULTISUDOKU_TUNNEL_TOKEN:-}"
+
+    # Only starts once the API can actually answer, so the first request through a new tunnel does
+    # not arrive at a container still running migrations.
+    depends_on:
+      api:
+        condition: service_healthy
+
+    # It is a proxy. It needs no capabilities, writes nothing, and is the process on this machine
+    # most exposed to the internet, which makes it the one most worth confining.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 256m
+    cpus: 0.5
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  data:
+
+networks:
+  # Pinned rather than allocated, so that the host firewall has a stable thing to name. The rule
+  # worth having on the Pi is one that stops this container reaching the home LAN - a compromised
+  # application should not be able to see the machines around it - and an iptables rule cannot
+  # refer to a subnet docker picks afresh. Check it is free before the first deploy:
+  #
+  #   docker network inspect $(docker network ls -q) | grep -i subnet
+  #
+  # and see deploy/README.md for the rule itself.
+  default:
+    ipam:
+      config:
+        - subnet: 172.31.240.0/24

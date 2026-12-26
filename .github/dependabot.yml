@@ -1,0 +1,22 @@
+# Dependabot version updates: one entry per ecosystem, pointed at where its manifests live.
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # the .NET solution: every csproj under src/ and tests/
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  # the pnpm workspace; Dependabot reads pnpm-lock.yaml through the npm ecosystem
+  - package-ecosystem: "npm"
+    directory: "/ui"
+    schedule:
+      interval: "weekly"
+
+  # the base images the Pi's container is built from
+  - package-ecosystem: "docker"
+    directory: "/deploy"
+    schedule:
+      interval: "weekly"

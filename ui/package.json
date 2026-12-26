@@ -1,0 +1,26 @@
+{
+  "name": "multisudoku-ui",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:builder": "pnpm --filter ui-builder dev",
+    "dev:app": "pnpm --filter ui-app dev",
+    "build": "pnpm --recursive --filter \"./apps/*\" build",
+    "typecheck": "pnpm --recursive typecheck",
+    "test": "pnpm --recursive test",
+    "preview": "pnpm --parallel --filter \"./apps/*\" preview"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.34.5",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
