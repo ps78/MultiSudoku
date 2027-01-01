@@ -407,6 +407,25 @@ both named in [../docs/auth-plan.md](../docs/auth-plan.md) — authorise by key 
 blocking**, which is a real option rather than a shrug: a refused provider now degrades to somebody
 reading a code out over the phone, not to nobody being able to sign in.
 
+### Keeping the key alive
+
+Brevo deactivates an API key after 90 days without a successful call, and deletes a free account
+after four months without use. Both happen to an installation that is working perfectly: a session
+lasts a year from its last use, so once everybody is signed in nobody asks for a code.
+
+```bash
+./pi.sh install-mail-cron --to you@example.com   # --remove takes it out again
+```
+
+Sends the `mail-test` message at 09:00 on the 1st of every month, from cron, through the same key
+and address the codes use. It is a real message rather than a bare API call because that counts as
+use of the account as well as of the key, and because it tests the whole path: **a month without one
+means nobody new can sign in**. Its output is in `/opt/multisudoku/mail.log`. It needs no deploy, and
+a deploy leaves it alone.
+
+A key that was deactivated anyway can be switched back on in Brevo, under SMTP & API. A deleted one
+has to be replaced: set `MULTISUDOKU_MAIL_KEY` and deploy.
+
 ### When it does not work
 
 ```bash

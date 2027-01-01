@@ -636,6 +636,46 @@ restore_db() {
   show_store
 }
 
+# ------------------------------------------------------------------ the crontab
+
+# Put one line of ours in the Pi's crontab, replacing the one that ends with the same marker; an
+# empty line only takes the old one out.
+#
+# The crontab is shared, so it is read, edited here, and written back whole — and then checked line
+# by line to prove that the only thing that changed is ours. A job that silently ate the neighbour's
+# backup job would be a particularly bleak way to lose data.
+set_cron_line() {
+  local mark="$1" line="$2" before after crontab_file survivors='' entry
+
+  # Having no crontab yet is fine and is swallowed on the Pi. Not being able to ask is not: read as
+  # an empty crontab, it would be written back as one.
+  before="$(remote 'crontab -l 2>/dev/null || true')" ||
+    die "Could not read the crontab on $PI_HOST, so it was left alone."
+
+  crontab_file="$(mktemp)"
+  { printf '%s' "$before" | grep -v -- "$mark\$" || true; } > "$crontab_file"
+  [ -z "$line" ] || printf '%s\n' "$line" >> "$crontab_file"
+
+  remote 'crontab -' < "$crontab_file"
+  rm -f "$crontab_file"
+
+  after="$(remote 'crontab -l 2>/dev/null' || true)"
+
+  while IFS= read -r entry; do
+    [ -n "$entry" ] || continue
+    case "$entry" in *"$mark") continue ;; esac
+    if ! printf '%s\n' "$after" | grep -qxF -- "$entry"; then
+      survivors="$survivors  $entry"$'\n'
+    fi
+  done <<< "$before"
+
+  if [ -n "$survivors" ]; then
+    warn 'These lines were in the crontab before and are not in it now. Put them back:'
+    printf '%s' "$survivors" >&2
+    die 'Refusing to leave the crontab in this state quietly.'
+  fi
+}
+
 # ------------------------------------------------------------------ the backup job
 
 # The job itself is deploy/backup/backup.sh and runs on the Pi, from cron. Everything here is the
@@ -800,7 +840,7 @@ backup_run() {
 # after changing the target, rather than something you run once and then have to remember the
 # pieces of.
 install_backup_cron() {
-  local at='04:30' remove=no hour minute line before after crontab_file survivors=''
+  local at='04:30' remove=no hour minute line
   local config_args=()
 
   while [ $# -gt 0 ]; do
@@ -841,38 +881,12 @@ install_backup_cron() {
 
   line="$minute $hour * * * cd '$PI_PATH' && /usr/bin/bash deploy/backup/backup.sh >> '$BACKUP_LOG' 2>&1 $BACKUP_MARK"
 
-  # The crontab is shared, so it is read, edited here, and written back whole — and then checked
-  # line by line to prove that the only thing that changed is ours. A backup job that silently ate
-  # the neighbour's backup job would be a particularly bleak way to lose data.
-  before="$(remote 'crontab -l 2>/dev/null' || true)"
-
-  crontab_file="$(mktemp)"
-  { printf '%s' "$before" | grep -v -- "$BACKUP_MARK\$" || true; } > "$crontab_file"
-  [ "$remove" = yes ] || printf '%s\n' "$line" >> "$crontab_file"
-
   if [ "$remove" = yes ]; then
     step "Removing the backup job's cron entry on $PI_HOST"
+    set_cron_line "$BACKUP_MARK" ''
   else
     step "Scheduling the backup on $PI_HOST for $at every night"
-  fi
-
-  remote 'crontab -' < "$crontab_file"
-  rm -f "$crontab_file"
-
-  after="$(remote 'crontab -l 2>/dev/null' || true)"
-
-  while IFS= read -r entry; do
-    [ -n "$entry" ] || continue
-    case "$entry" in *"$BACKUP_MARK") continue ;; esac
-    if ! printf '%s\n' "$after" | grep -qxF -- "$entry"; then
-      survivors="$survivors  $entry"$'\n'
-    fi
-  done <<< "$before"
-
-  if [ -n "$survivors" ]; then
-    warn 'These lines were in the crontab before and are not in it now. Put them back:'
-    printf '%s' "$survivors" >&2
-    die 'Refusing to leave the crontab in this state quietly.'
+    set_cron_line "$BACKUP_MARK" "$line"
   fi
 
   if [ "$remove" = yes ]; then
@@ -919,6 +933,52 @@ backup_status() {
   step 'The end of the log'
   remote "tail -n 12 '$BACKUP_LOG' 2>/dev/null" ||
     detail 'No log yet. Cron writes it; ./pi.sh backup runs the same job by hand.'
+}
+
+# ------------------------------------------------------------------ the monthly mail
+
+# Brevo deactivates an API key after 90 days without a successful call, and deletes a free account
+# after four months without use. Sessions here last a year, so a household that is signed in sends
+# nothing for longer than either. One real message a month keeps both alive, and is a test of the
+# whole path as well: the month it does not arrive is the month to run ./pi.sh cli mail-test.
+MAIL_LOG="$PI_PATH/mail.log"
+MAIL_MARK='# multisudoku-mail'
+
+install_mail_cron() {
+  local to='' remove=no line
+
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --to)     shift; to="${1:-}" ;;
+      --remove) remove=yes ;;
+      *) die "Unknown option for install-mail-cron: $1" ;;
+    esac
+    [ $# -eq 0 ] || shift
+  done
+
+  # Narrow on purpose: the address goes into a shell command, and cron reads a '%' as a line break.
+  if [ "$remove" = no ] && ! [[ "$to" =~ ^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+$ ]]; then
+    die "Who should the monthly message go to? Usage: ./pi.sh install-mail-cron --to you@example.com"
+  fi
+
+  require_ssh
+  require_deployed
+
+  if [ "$remove" = yes ]; then
+    step "Removing the monthly mail's cron entry on $PI_HOST"
+    set_cron_line "$MAIL_MARK" ''
+    detail 'Gone. Nothing else in the crontab was touched.'
+    return 0
+  fi
+
+  # Nine in the morning, well clear of the backup, which stops the api this runs inside.
+  line="0 9 1 * * { date; $COMPOSE exec -T api dotnet /app/cli/multisudoku.dll mail-test $to; } >> '$MAIL_LOG' 2>&1 $MAIL_MARK"
+
+  step "Scheduling a message on $PI_HOST for 09:00 on the 1st of every month"
+  set_cron_line "$MAIL_MARK" "$line"
+  detail "$line"
+  detail "Output appends to $MAIL_LOG. Everything else in the crontab is untouched."
+  detail "The first one is next month's. Send one now with ./pi.sh cli mail-test $to"
 }
 
 # ------------------------------------------------------------------ deployment
@@ -1278,6 +1338,12 @@ Offsite backup
   backup-status       Whether it is scheduled, what it is configured with, what the last run did,
                       what is actually on the remote, and the end of the log.
 
+Sign-in mail
+  install-mail-cron --to ADDRESS | --remove
+                      Send a test message on the 1st of every month. Brevo deactivates a key nobody
+                      has used for 90 days, and people who stay signed in never need a code. Only
+                      ever touches its own line in the crontab.
+
 Work on the Pi
   rate [args]         Run the rating pass in the container, e.g. rate --limit 500. It uses every
                       core of the Pi unless told otherwise.
@@ -1356,6 +1422,9 @@ case "$command" in
     ;;
   backup-status)
     backup_status
+    ;;
+  install-mail-cron)
+    install_mail_cron "$@"
     ;;
   rate)
     require_ssh; require_deployed
